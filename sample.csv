@@ -1,0 +1,13 @@
+week,channel,orders,returns
+1,Store,42,2
+1,Online,36,1
+2,Store,45,1
+2,Online,54,4
+3,Store,47,2
+3,Online,62,5
+4,Store,38,0
+4,Online,49,2
+5,Store,51,2
+5,Online,72,6
+6,Store,48,1
+6,Online,65,4
