@@ -32,16 +32,30 @@ def visualize(frame):
     if len(numbers) > 1:
         choices.append("Scatter plot")
     view = st.radio("Chart", choices, horizontal=True)
-    metric = st.selectbox("Measure", numbers)
-    group = st.selectbox("Group by", [None, *groups],
-                         format_func=lambda x: "All rows" if x is None else x)
+    # Suggest the most useful comparison for the bundled orders example.
+    default = numbers.index("orders") if "orders" in numbers else 0
+    controls = st.columns(3 if view == "Scatter plot" else 2)
+    metric = controls[0].selectbox("Measure", numbers, index=default)
+    group = controls[1].selectbox(
+        "Group by", [None, *groups],
+        format_func=lambda x: "All rows" if x is None else x,
+    )
     if view == "Histogram":
         fig = px.histogram(frame, x=metric, color=group, barmode="group")
     elif view == "Box plot":
         fig = px.box(frame, y=metric, x=group, points="outliers")
     else:
-        other = st.selectbox("Compare with", [n for n in numbers if n != metric])
-        fig = px.scatter(frame, x=metric, y=other, color=group)
+        options = [n for n in numbers if n != metric]
+        default = options.index("returns") if "returns" in options else 0
+        other = controls[2].selectbox("Compare with", options, index=default)
+        categories = frame[group].nunique() if group is not None else 0
+        palette = ["#106B79", "#BE5118", "#5550A9", "#A43365", "#277244", "#735A21"]
+        fig = px.scatter(
+            frame, x=metric, y=other, color=group,
+            symbol=group if categories <= 5 else None,
+            color_discrete_sequence=palette if categories <= len(palette) else None,
+        )
+        fig.update_traces(marker_size=10, marker_opacity=0.88)
     fig.update_layout(margin=dict(t=20, l=10, b=10, r=10), height=360)
     st.plotly_chart(fig, width="stretch")
 
@@ -49,8 +63,8 @@ def visualize(frame):
 def main():
     st.set_page_config(page_title="CSV Explorer", layout="wide")
     st.title("CSV Explorer")
-    upload = st.sidebar.file_uploader("Open a CSV", type="csv")
-    st.sidebar.caption("Use a UTF-8 file up to 5 MB. Only upload data you can share with the server.")
+    upload = st.sidebar.file_uploader("Open a CSV", type="csv", max_upload_size=5)
+    st.sidebar.caption("Use a UTF-8 file up to 5,000,000 bytes. Only upload data you can share with the server.")
     st.sidebar.download_button("Download sample", SAMPLE.read_bytes(), "sample.csv", "text/csv")
     if upload is None:
         st.caption("Demo · Six weeks of fictional store and online orders. Upload a CSV to replace it.")

@@ -1,6 +1,10 @@
 # CSV Explorer
 
+[![Tests](https://github.com/shiva2204/Data-Analytics-Dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/shiva2204/Data-Analytics-Dashboard/actions/workflows/tests.yml)
+
 Explore a CSV in a local Streamlit app. The dashboard starts with [12 fictional order summaries](sample.csv) across six weeks, so you can try every chart before uploading a file.
+
+![Orders and returns by channel in the six-week sample](scatter-preview.png)
 
 ## Quick start
 
@@ -28,7 +32,7 @@ The preview shows the first 100 rows. The summary, missing counts and charts use
 
 ## Bring your own data
 
-Choose a comma-separated UTF-8 file with a header, at least one data row and a size up to 5 MB. Clear the upload to return to the demo. Streamlit processes uploaded files on the machine running the app. Use synthetic data on shared servers and in public issues.
+Choose a comma-separated UTF-8 file with a header, at least one data row and a size up to 5 MB (5,000,000 bytes). Clear the upload to return to the demo. Streamlit processes uploaded files on the machine running the app. Use synthetic data on shared servers and in public issues.
 
 ## Test and contribute
 

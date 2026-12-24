@@ -23,6 +23,22 @@ class DashboardTests(unittest.TestCase):
             self.assertFalse(self.app.exception)
             self.assertEqual(len(self.app.get("plotly_chart")), 1)
 
+    def test_sample_scatter_defaults(self):
+        self.app.radio[0].set_value("Scatter plot").run()
+        self.assertEqual(self.app.selectbox[0].value, "orders")
+        self.assertEqual(self.app.selectbox[2].value, "returns")
+        self.assertFalse(self.app.exception)
+
+    def test_two_numeric_columns_without_sample_names(self):
+        self.upload(b"qty,price\n2,10\n5,14\n")
+        self.app.radio[0].set_value("Scatter plot").run()
+        self.assertEqual(self.app.selectbox[0].value, "qty")
+        self.assertEqual(self.app.selectbox[2].value, "price")
+        self.assertFalse(self.app.exception)
+
+    def test_upload_widget_limit(self):
+        self.assertEqual(self.app.file_uploader[0].proto.max_upload_size_mb, 5)
+
     def test_text_only(self):
         self.upload(b"name,city\nAda,Pune\nSam,Delhi\n")
         self.assertTrue(self.app.info)
